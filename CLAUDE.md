@@ -18,7 +18,7 @@ CheapPy is a Python port of the Cheap Java project - a git-like system for struc
 uv sync --extra dev
 
 # This installs:
-# - cheap-core (and future workspace packages)
+# - all workspace packages (cheap-core, cheap-json, cheap-db-*, cheap-rest, etc.)
 # - All dev dependencies (pytest, pyright, ruff, etc.)
 ```
 
@@ -125,18 +125,18 @@ The system implements five core abstractions:
 
 ### Module Structure
 
-This is a monorepo with 8 packages (only cheap-core currently implemented):
+This is a monorepo with 8 packages (all implemented):
 
 ```
 packages/
-├── cheap-core/           # Core protocols and implementations (currently in progress)
-├── cheap-json/           # JSON serialization with orjson (planned)
-├── cheap-db-sqlite/      # SQLite persistence (planned)
-├── cheap-db-postgres/    # PostgreSQL persistence (planned)
-├── cheap-db-mariadb/     # MariaDB persistence (planned)
-├── cheap-rest/           # REST API with FastAPI (planned)
-├── cheap-rest-client/    # Python REST client (planned)
-└── integration-tests/    # Cross-database integration tests (planned)
+├── cheap-core/           # Core protocols and implementations ✅
+├── cheap-json/           # JSON serialization with orjson ✅
+├── cheap-db-sqlite/      # SQLite persistence ✅
+├── cheap-db-postgres/    # PostgreSQL persistence ✅
+├── cheap-db-mariadb/     # MariaDB persistence ✅
+├── cheap-rest/           # REST API with FastAPI ✅
+├── cheap-rest-client/    # Python REST client ✅
+└── integration-tests/    # Cross-database integration tests ✅
 ```
 
 ### Dependency Graph
@@ -301,13 +301,18 @@ class TestPropertyType:
 
 ## Current Development Status
 
-**Phase 2.3 Complete** - Basic implementations of core protocols:
-- ✅ Type system & enums (PropertyType, HierarchyType, CatalogSpecies)
-- ✅ Model protocols (Entity, Aspect, Property, Hierarchy, Catalog)
-- ✅ Basic implementations (EntityImpl, AspectImpl, etc.)
-- 🚧 Phase 2.4 - Reflection-based implementations (next)
+**All phases complete.** All 8 modules are implemented, tested, and fully functional.
 
-See `INITIAL_PLAN.md` for complete porting plan across all 8 modules.
+- ✅ Phase 1: Project setup and infrastructure
+- ✅ Phase 2-3: cheap-core (protocols, implementations, reflection)
+- ✅ Phase 4: cheap-json (orjson serialization)
+- ✅ Phase 5: cheap-db-sqlite (aiosqlite persistence)
+- ✅ Phase 6: cheap-db-postgres (asyncpg persistence)
+- ✅ Phase 7: cheap-db-mariadb (aiomysql persistence)
+- ✅ Phase 8: cheap-rest (FastAPI) + cheap-rest-client (httpx)
+- ✅ Phase 9: integration-tests
+
+Historical porting plan archived in `cheap-planning/attic/cheap-py/INITIAL_PLAN.md`.
 
 ## Code Style
 
